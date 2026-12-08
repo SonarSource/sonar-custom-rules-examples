@@ -1,0 +1,14 @@
+<p>The <code>AUTHOR</code> paragraph of the <code>IDENTIFICATION DIVISION</code> is obsolete and is flagged as such in the COBOL
+standard. Authorship and change history belong in the version control system, not in the source code, where the information
+quickly becomes outdated.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLL.
+       AUTHOR. JOHN DOE.
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLL.
+</pre>

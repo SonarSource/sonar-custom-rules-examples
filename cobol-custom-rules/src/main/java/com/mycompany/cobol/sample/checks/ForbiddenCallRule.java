@@ -13,7 +13,7 @@ import org.sonar.check.Rule;
   key = "ForbiddenCall",
   name = "CALL statements should not use internal programs",
   priority = Priority.CRITICAL,
-  tags = {"bug"})
+  tags = {"bad-practice"})
 public class ForbiddenCallRule extends CobolCheck {
 
   @Override
@@ -25,7 +25,7 @@ public class ForbiddenCallRule extends CobolCheck {
   public void visitNode(AstNode callStatementNode) {
     AstNode calledProgramNode = callStatementNode.getFirstChild(getCobolGrammar().literal);
     if (calledProgramNode != null && calledProgramNode.getTokenValue().indexOf("FORBIDDEN") > -1) {
-      reportIssue("CALL to this program are forbidden.").on(calledProgramNode);
+      reportIssue("CALL to this program is forbidden.").on(calledProgramNode);
     }
   }
 

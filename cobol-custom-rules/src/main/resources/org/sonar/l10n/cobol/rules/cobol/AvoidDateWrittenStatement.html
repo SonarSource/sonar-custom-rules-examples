@@ -1,0 +1,14 @@
+<p>The <code>DATE-WRITTEN</code> paragraph of the <code>IDENTIFICATION DIVISION</code> is obsolete and is flagged as such in the
+COBOL standard. The creation date of a program is available from the version control system and should not be duplicated in
+the source code.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLL.
+       DATE-WRITTEN. 2026-01-01.
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. PAYROLL.
+</pre>

@@ -1,12 +1,16 @@
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=org.sonarsource.samples%3Acobol-custom-rules&metric=alert_status)](https://sonarcloud.io/dashboard?id=org.sonarsource.samples%3Acobol-custom-rules)
+This example demonstrates how to write **Custom Rules** for the SonarQube Server COBOL analyzer (2026.1+).
 
-This example demonstrates how to write **Custom Rules** for SonarCOBOL.
+It assumes that the JAR file of the COBOL analyzer (e.g. sonar-cobol-plugin-5.11.0.10062.jar) is available in the "lib" directory.
+Copy it from `<SONARQUBE_HOME>/lib/extensions` of your server, or download it from
+https://binaries.sonarsource.com/CommercialDistribution/sonar-cobol-plugin/ . Keep the version in `pom.xml` (`sonarcobol.version`) aligned.
 
-It assumes that the JAR file of the COBOL analyzer (file sonar-cobol-plugin-4.2.0.2826.jar)
-is available in the "lib" directory.
-You can download the JAR file of the COBOL analyzer from the [SonarSource website](http://redirect.sonarsource.com/plugins/cobol.html).
+Build with `mvn clean package`, then copy the resulting JAR of this project to `extensions/plugins` of your server and restart it.
+Do not copy the analyzer jar there: the server already ships it. Then activate the rules from repository "My Custom Cobol Analyzer"
+in a COBOL quality profile.
 
-To deploy your Custom rules to your SonarQube 6.7+ server, you must copy the resulting JAR file of this project, as well as the JAR file
-of the COBOL analyzer, to directory "extensions/plugins" of your SonarQube 6.7+ server.
+Rules included: `ForbiddenCall`, `IssueOnEachFile`, `TrivialEvaluate`, `AvoidAuthorStatement`, `AvoidDateWrittenStatement`,
+`SinglePeriodPerParagraph`.
 
-See more complete explanations [here](http://docs.sonarqube.org/display/PLUG/Custom+Rules+for+COBOL).
+See the documentation:
+- https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/cobol#custom-rules
+- https://docs.sonarsource.com/sonarqube-server/extension-guide/adding-coding-rules

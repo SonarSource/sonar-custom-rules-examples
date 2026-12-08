@@ -1,0 +1,24 @@
+<p>A period ends a COBOL sentence and terminates all open scopes (<code>IF</code>, <code>EVALUATE</code>, <code>PERFORM</code>...).
+A period in the middle of a paragraph silently ends those scopes early and splits the paragraph into several sentences, which
+is a common source of logic errors. A paragraph should contain a single period, placed at its very end. Repeated periods
+(<code>..</code>) are never needed.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>
+       CHECK-BALANCE.
+           DISPLAY "CHECKING".
+           IF BALANCE &lt; 0
+              DISPLAY "OVERDRAWN"
+           END-IF.
+       DONE.
+           STOP RUN..
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+       CHECK-BALANCE.
+           DISPLAY "CHECKING"
+           IF BALANCE &lt; 0
+              DISPLAY "OVERDRAWN"
+           END-IF.
+       DONE.
+           STOP RUN.
+</pre>
