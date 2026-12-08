@@ -22,8 +22,8 @@ RunMaven
 cd ..
 
 cd cobol-custom-rules
-wget https://binaries.sonarsource.com/CommercialDistribution/sonar-cobol-plugin/sonar-cobol-plugin-4.3.0.3019.jar
-mv sonar-cobol-plugin-4.3.0.3019.jar ./lib/sonar-cobol-plugin-4.3.0.3019.jar
+wget https://binaries.sonarsource.com/CommercialDistribution/sonar-cobol-plugin/sonar-cobol-plugin-5.11.0.10062.jar
+mv sonar-cobol-plugin-5.11.0.10062.jar ./lib/sonar-cobol-plugin-5.11.0.10062.jar
 RunMaven
 cd ..
 

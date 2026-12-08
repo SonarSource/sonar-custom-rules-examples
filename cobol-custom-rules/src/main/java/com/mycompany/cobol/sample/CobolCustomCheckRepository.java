@@ -19,8 +19,11 @@
  */
 package com.mycompany.cobol.sample;
 
+import com.mycompany.cobol.sample.checks.AvoidAuthorStatementRule;
+import com.mycompany.cobol.sample.checks.AvoidDateWrittenStatementRule;
 import com.mycompany.cobol.sample.checks.ForbiddenCallRule;
 import com.mycompany.cobol.sample.checks.IssueOnEachFileRule;
+import com.mycompany.cobol.sample.checks.SinglePeriodPerParagraphRule;
 import com.mycompany.cobol.sample.checks.TrivialEvaluateRule;
 import com.sonarsource.cobol.api.ast.CobolCheckRepository;
 import java.io.ByteArrayOutputStream;
@@ -56,8 +59,11 @@ public class CobolCustomCheckRepository implements CobolCheckRepository, RulesDe
   @Override
   public Collection<Object> getCheckClassesOrObjects() {
     return Arrays.asList(
+      AvoidAuthorStatementRule.class,
+      AvoidDateWrittenStatementRule.class,
       ForbiddenCallRule.class,
       IssueOnEachFileRule.class,
+      SinglePeriodPerParagraphRule.class,
       TrivialEvaluateRule.class);
   }
 
@@ -79,6 +85,9 @@ public class CobolCustomCheckRepository implements CobolCheckRepository, RulesDe
 
     // Optionally define remediation costs
     Map<String,String> remediationCosts = new HashMap<>();
+    remediationCosts.put("AvoidAuthorStatement", "5min");
+    remediationCosts.put("AvoidDateWrittenStatement", "5min");
+    remediationCosts.put("SinglePeriodPerParagraph", "5min");
     remediationCosts.put("ForbiddenCall", "5min");
     remediationCosts.put("IssueOnEachFile", "5min");
     remediationCosts.put("TrivialEvaluate", "5min");
